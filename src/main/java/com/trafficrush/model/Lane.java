@@ -1,7 +1,7 @@
 package com.trafficrush.model;
 
-import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList; // 1. Add this import
 
 public class Lane {
     private final int index;
@@ -11,8 +11,8 @@ public class Lane {
     public Lane(int index, Direction direction) {
         this.index = index;
         this.direction = direction;
-        // Naive list for Day 2. We will upgrade this on Day 4 to handle threads!
-        this.vehicles = new ArrayList<>(); 
+        // 2. Upgrade to a thread-safe concurrent collection!
+        this.vehicles = new CopyOnWriteArrayList<>(); 
     }
 
     public void addVehicle(Vehicle vehicle) {
@@ -23,7 +23,7 @@ public class Lane {
         vehicles.remove(vehicle);
     }
 
-    // Getters
+    // Getters remain the same
     public int getIndex() { return index; }
     public Direction getDirection() { return direction; }
     public List<Vehicle> getVehicles() { return vehicles; }
